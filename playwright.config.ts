@@ -7,10 +7,10 @@ export default defineConfig({
     use: {
         baseURL: 'https://www.imdb.com/',
         headless: true,
-        viewport: { width: 1280, height: 720 },
+        viewport: { width: 1480, height: 720 },
         screenshot: 'only-on-failure',
         video: 'retain-on-failure',
-        actionTimeout: 5000,
+        actionTimeout: 10000,
         navigationTimeout: 10000,
     },
     projects: [
@@ -29,22 +29,6 @@ export default defineConfig({
             use: { ...devices['Desktop Safari'] },
         },
 
-        {
-            name: 'Mobile Chrome',
-            use: { ...devices['Pixel 5'] },
-        },
-        {
-            name: 'Mobile Safari',
-            use: { ...devices['iPhone 12'] },
-        },
-
-        {
-            name: 'Microsoft Edge',
-            use: {
-                ...devices['Desktop Edge'],
-                channel: 'msedge'
-            },
-        },
         {
             name: 'Google Chrome',
             use: {

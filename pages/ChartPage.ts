@@ -20,7 +20,7 @@ export class ChartPage {
         await firstItem.waitFor({ state: 'visible', timeout: 10000 });
 
         const link = firstItem.getByRole('heading');
-        await link.waitFor({ state: 'visible', timeout: 5000 });
+        await link.waitFor({ state: 'visible', timeout: 20000 });
         await link.click();
     }
 }

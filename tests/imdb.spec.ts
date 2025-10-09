@@ -2,17 +2,29 @@ import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { SearchResultPage } from "../pages/SearchResultPage";
 import { MovieDetailsPage } from "../pages/MovieDetailsPage";
-import {clickListItemByText} from "../helpers/clickListItemByText";
-import {ChartPage} from "../pages/ChartPage";
+import { ChartPage } from "../pages/ChartPage";
+import { clickListItemByText } from "../helpers/clickListItemByText";
+import { cookiesBannerResolver } from "../helpers/cookiesBannerResolver";
 
 test.describe('IMDb user flow', () => {
-    test('Search and Validate Movie', async ({ page }) => {
-        const homePage = new HomePage(page);
-        const searchResultPage = new SearchResultPage(page);
-        const movieDetailsPage = new MovieDetailsPage(page);
-        const movieName = 'Inception';
+    let homePage: HomePage;
+    let searchResultPage: SearchResultPage;
+    let movieDetailsPage: MovieDetailsPage;
+    let chartPage: ChartPage;
+
+    test.beforeEach(async ({ page }) => {
+        homePage = new HomePage(page);
+        searchResultPage = new SearchResultPage(page);
+        movieDetailsPage = new MovieDetailsPage(page);
+        chartPage = new ChartPage(page);
 
         await homePage.goto();
+
+        await cookiesBannerResolver(page, true);
+    });
+
+    test('Search and Validate Movie', async ({ page }) => {
+        const movieName = 'Inception';
 
         await homePage.searchMovie(movieName);
 
@@ -21,17 +33,11 @@ test.describe('IMDb user flow', () => {
         await searchResultPage.openMovieByName(movieName);
 
         await movieDetailsPage.validatePageTitle(movieName);
-
     });
 
-    test('Navigate Top 250 Movies', async ({page}) => {
-        const homePage = new HomePage(page);
-        const chartPage = new ChartPage(page);
-        const movieDetailPage = new MovieDetailsPage(page);
+    test('Navigate Top 250 Movies', async ({ page }) => {
         const navLinkCategoryId = 'nav-link-category';
         const text = 'Top 250 movies';
-
-        await homePage.goto();
 
         await homePage.clickMenuButton();
 
@@ -43,6 +49,6 @@ test.describe('IMDb user flow', () => {
 
         await expect(page).toHaveURL(/title/);
 
-        await movieDetailPage.waitForElementsLoads();
-    })
+        await movieDetailsPage.waitForElementsLoads();
+    });
 });

@@ -1,5 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
-import {HOME} from "../selectors/homePage";
+import { HOME } from "../selectors/homePage";
 
 export class HomePage {
     readonly page: Page;
